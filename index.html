@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>초안은 AI가, 결정은 교수가</title>
-<meta name="claude:search" content="대학 교수자를 위한 에이전틱 AI 안내서 웹북. 들어가며, 1부(도구에서 조교로, 세 개의 문턱), 2부(강의자료, 학습자 응대, 채점과 피드백, 행정 문서, 업무용 작은 앱), 3부(조교 운영기록), 4부(수업, 학생 정보, 연구 윤리), 마치며, 부록(요금 스냅샷과 시작 체크리스트)을 긴 한 페이지 책으로 읽는다. 밑줄 친 용어를 누르면 화면 아래에 뜻이 뜨고, 장마다 한 줄 요약과 남은 질문이 붙는다. 온라인 교재, 웹북, 교수법 안내서.">
-<meta name="theme-color" content="#fbfbfc">
+<meta name="claude:search" content="대학 교수자를 위한 에이전틱 AI 안내서 웹북. 들어가며, 1부(도구에서 조교로, 세 개의 문턱), 2부(강의자료, 학습자 응대, 채점과 피드백, 행정 문서, 업무용 작은 앱), 3부(조교 운영기록), 4부(수업, 학생 정보, 연구 윤리), 마치며, 부록(요금 스냅샷과 시작 체크리스트, 용어 사전)을 긴 한 페이지 책으로 읽는다. 밑줄 친 용어를 누르면 화면 아래에 뜻이 뜨고, 장마다 한 줄 요약과 남은 질문이 붙는다. 온라인 교재, 웹북, 교수법 안내서.">
+<meta name="theme-color" content="#16324f">
 <meta name="description" content="대학 교수자를 위한 에이전틱 AI 안내서. 강의자료, 학습자 응대, 채점과 피드백, 행정 문서에 AI 조교를 들일 때 무엇을 맡기고 어디서 확인할지 다룹니다.">
 <link rel="icon" href="https://taehyeonglim.github.io/ai-for-professors/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="https://taehyeonglim.github.io/ai-for-professors/favicon-32.png">
@@ -30,163 +30,247 @@
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fbfbfc,#14171c);--ink:light-dark(#1b1f27,#e6e8ec);--soft:light-dark(#5a6170,#a3aab6);
---line:light-dark(#e3e5ea,#2b3038);--panel:light-dark(#ffffff,#1b1f26);
---deep:light-dark(#173a5e,#8fb8e6);--deepbg:light-dark(#173a5e,#0f2236);--acc:light-dark(#c2410c,#fb923c);--accbg:light-dark(#fff4ec,#2a1d14)}
+--bg:light-dark(#f5f6f8,#11151b);--panel:light-dark(#ffffff,#181d25);--ink:light-dark(#18212f,#e7eaef);--soft:light-dark(#5f6878,#a2abb9);
+--line:light-dark(#dfe3e9,#2a313c);--deep:light-dark(#1d3f66,#9cc0ea);--deepbg:#16324f;
+--red:light-dark(#c9341f,#ff7a5c);--redbg:light-dark(#fbece8,#2b1915);--blubg:light-dark(#edf2f8,#16202c);
+--mark:light-dark(#fde68a,rgba(250,204,21,.30));
+--serif:"Gowun Batang",serif;--sans:"IBM Plex Sans KR",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:64px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
-h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.25;font-weight:700}
-a{color:var(--deep)}
-.wrap{max-width:720px;margin:0 auto;padding:0 20px}
-.preview{background:var(--acc);color:#fff;text-align:center;font-size:14px;padding:8px 16px}
-header.hero{background:var(--deepbg);color:#f3f5f8}
-.hero .in{max-width:1100px;margin:0 auto;padding:56px 20px 48px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
-.hero h1{font-size:clamp(34px,6vw,52px);margin:0 0 16px;line-height:1.1}
-.hero .sub{font-size:19px;color:#c9d6e6;margin:0 0 24px}
-.hero .by{font-size:15px;color:#a9bbd1}
-.hero svg{width:100%;height:auto}
-@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr);padding-top:40px}}
-nav.toc{border-bottom:1px solid var(--line);padding:32px 0}
-nav.toc h2{font-size:22px;margin:0 0 12px}
-.toc ol{list-style:none;padding:0;margin:0}
-.toc .part{margin:16px 0 4px;font-weight:700;color:var(--soft);font-size:15px}
-.toc li{padding:3px 0}
-.toc .soon{color:var(--soft)}
-.toc .soon::after{content:" 준비 중";font-size:13px;margin-left:6px;padding:1px 7px;border:1px solid var(--line);border-radius:10px}
-section.ch{padding:56px 0 24px;border-bottom:1px solid var(--line)}
-.kicker{color:var(--acc);font-weight:700;font-size:15px;margin:0}
-section.ch h2{font-size:clamp(28px,4.5vw,38px);margin:6px 0 24px}
-h3{font-size:22px;margin:40px 0 12px}
-p{margin:0 0 18px}
-.term{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit}
-.term:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.box{border-radius:10px;padding:18px 20px;margin:28px 0}
-.sum{background:var(--accbg);border-left:4px solid var(--acc)}
-.sum b{display:block;font-size:14px;color:var(--acc);margin-bottom:4px}
-.q{background:var(--panel);border:1px solid var(--line)}
-.q b{display:block;font-size:14px;color:var(--deep);margin-bottom:6px}
-.q ul{margin:0;padding-left:20px}
-.scene{background:var(--panel);border:1px solid var(--line)}
-.scene b,.mine b{color:var(--deep)}
-.next{display:inline-block;margin:8px 0 24px;font-weight:700;text-decoration:none}
-table{border-collapse:collapse;width:100%;margin:20px 0 8px;font-size:15px;line-height:1.55}
-th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
-th{color:var(--soft);font-weight:500;font-size:14px}
-.note{font-size:14px;color:var(--soft)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.95 var(--serif);overflow-x:clip;word-break:keep-all;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.3;text-wrap:balance}
+a{color:var(--deep);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+strong{font-weight:700;background:linear-gradient(transparent 62%,var(--mark) 62%)}
+.wrap{max-width:740px;margin:0 auto;padding:0 22px}
+
+/* hero */
+header.hero{background:var(--deepbg);color:#eef2f7;position:relative;overflow:hidden}
+header.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,255,255,.035) 31px 32px);pointer-events:none}
+.hero .in{position:relative;max-width:1120px;margin:0 auto;padding:72px 24px 64px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,66px);margin:0 0 20px;line-height:1.12;letter-spacing:-.01em}
+.hero h1 span{display:block}
+.hero h1 .two{color:#ffd9cf}
+.hero .sub{font:500 19px/1.6 var(--sans);color:#c5d3e4;margin:0 0 28px}
+.hero .by{font:15px/1.7 var(--sans);color:#a8b9cf;margin:0 0 28px}
+.hero .by a{color:#eef2f7}
+.hero .go{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px var(--sans);text-decoration:none}
+.btn.pri{background:#fff;color:var(--deepbg)}
+.btn.sec{border:1px solid rgba(255,255,255,.35);color:#eef2f7}
+.btn:hover{filter:brightness(.95)}
+.hero svg{width:100%;height:auto;display:block;overflow:visible}
+.seal{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){.seal{animation:stamp .5s cubic-bezier(.2,.9,.3,1.2) .7s both}}
+@keyframes stamp{0%{opacity:0;transform:scale(1.6) rotate(-4deg)}70%{opacity:1}100%{opacity:1;transform:scale(1) rotate(0)}}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr);padding:48px 22px 44px;gap:32px}.hero svg{max-width:440px}}
+
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .2s;margin-bottom:-49px}
+.bar.on{transform:none}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+.bar .in{max-width:1120px;margin:0 auto;padding:0 22px;height:48px;display:flex;align-items:center;gap:14px;font:14px var(--sans)}
+.bar .bt{font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.bar .cur{color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.bar .tb{font-weight:700;color:var(--red);text-decoration:none;padding:6px 2px}
+.bar i{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:560px){.bar .bt{display:none}}
+
+/* toc */
+nav.toc{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+nav.toc h2{font-size:28px;margin:0 0 20px}
+.toc ol{list-style:none;padding:0;margin:0;columns:2;column-gap:40px;font-family:var(--sans);font-size:16px;line-height:1.5}
+@media(max-width:640px){.toc ol{columns:1}}
+.toc li{break-inside:avoid;padding:5px 0}
+.toc li a{display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px;color:var(--ink);text-decoration:none;padding:2px 0}
+.toc li a:hover span:last-child{text-decoration:underline;text-decoration-color:var(--red)}
+.toc .n{font-family:var(--serif);font-weight:700;color:var(--red)}
+.toc .part{margin:18px 0 2px;font-size:13px;font-weight:700;color:var(--soft);break-after:avoid}
+.toc .part:first-child{margin-top:0}
+
+/* chapters */
+section.ch{padding:72px 0 32px;border-bottom:1px solid var(--line)}
+.chead{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:28px}
+.chead .no{font:700 clamp(64px,11vw,104px)/.9 var(--serif);color:var(--red);margin:0 0 8px;letter-spacing:-.03em}
+@media(min-width:1100px){.chead{grid-template-columns:120px minmax(0,1fr);margin-left:-144px;gap:24px;align-items:end}.chead .no{text-align:right;margin:0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kicker{font:700 14px var(--sans);color:var(--soft);margin:0 0 6px}
+section.ch h2{font-size:clamp(30px,4.8vw,42px);margin:0;line-height:1.2}
+h3{font-size:23px;margin:48px 0 14px}
+h4{margin:26px 0 4px;font-size:18px}
+p{margin:0 0 20px}
+.note,figcaption{font:14px/1.6 var(--sans);color:var(--soft)}
+.term{font:inherit;color:inherit;background:linear-gradient(transparent 58%,var(--mark) 58%);border:0;padding:0 1px;cursor:pointer;border-radius:2px}
+.term:hover{background:var(--mark)}
+
+/* boxes */
+.box{padding:20px 22px;margin:32px 0;font-size:17px;line-height:1.85}
+.box b{display:block;font:700 13px/1.4 var(--sans);margin-bottom:8px}
+.sum{background:var(--redbg);border-left:3px solid var(--red)}
+.sum b{color:var(--red)}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.q b{color:var(--deep)}
+.q ul{margin:0;padding-left:20px}.q li{margin:4px 0}
+.scene{background:transparent;border:1.5px dashed var(--line);border-radius:6px}
+.scene b{color:var(--soft)}
+.mine{background:var(--blubg);border-left:3px solid var(--deep)}
+.mine b{color:var(--deep)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:12px 0 32px;padding:16px 20px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font:500 15px/1.5 var(--sans);color:var(--ink);text-decoration:none}
+.next::after{content:"";flex:0 0 10px;height:10px;border-top:2px solid var(--red);border-right:2px solid var(--red);transform:rotate(45deg)}
+.next:hover{border-color:var(--red)}
+
+/* tables and figures */
+table{border-collapse:collapse;width:100%;margin:20px 0 8px;font:15px/1.55 var(--sans)}
+th,td{border-bottom:1px solid var(--line);padding:11px 10px;text-align:left;vertical-align:top}
+thead th{color:var(--soft);font-weight:700;font-size:13px;border-bottom:2px solid var(--ink)}
 .scroll{overflow-x:auto}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0 22px}
-.ba div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.6}
-.ba div:last-child{border-color:var(--deep)}
-.ba span{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
-@media(max-width:560px){.ba{grid-template-columns:minmax(0,1fr)}}
-.steps{margin:20px 0}
-.steps div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;margin:8px 0;font-size:15px}
-.steps i{display:block;height:28px;border-radius:6px;background:var(--deep);opacity:.85}
-.steps em{font-style:normal;font-size:13px;color:var(--soft)}
-figure{margin:24px 0}
+figure{margin:28px 0}
 figure svg{width:100%;height:auto;display:block}
-figcaption{font-size:14px;color:var(--soft);margin-top:6px}
-.layers{margin:20px 0;display:grid;gap:8px}
-.layers div{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 16px;font-size:15px;line-height:1.6}
-.layers div:first-child{border-color:var(--acc);background:var(--accbg)}
-.layers b{display:block;font-family:"Gowun Batang",serif;font-size:17px}
-.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0}
-.flow div{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5}
+figcaption{margin-top:8px}
+
+/* visual blocks */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0 22px}
+.ba div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;font:15px/1.65 var(--sans)}
+.ba div:first-child{color:var(--soft)}
+.ba div:last-child{border-color:var(--deep);box-shadow:inset 3px 0 0 var(--deep)}
+.ba span{display:block;font-size:13px;font-weight:700;color:var(--soft);margin-bottom:4px}
+.ba div:last-child span{color:var(--deep)}
+@media(max-width:560px){.ba{grid-template-columns:minmax(0,1fr)}}
+.steps{margin:22px 0;counter-reset:st;font-family:var(--sans)}
+.steps div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:14px;align-items:center;margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.steps div:first-child{border-top:1px solid var(--line)}
+.steps span{font-weight:700}
+.steps i{display:block;height:22px;background:var(--deep);border-radius:2px}
+.steps div:last-child i{background:var(--red)}
+.steps em{font-style:normal;font-size:14px;color:var(--soft)}
+.gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:22px 0;border:2px solid var(--deep);border-radius:6px;overflow:hidden;font:700 15px/1.4 var(--sans)}
+.gates span{padding:16px 10px;text-align:center;color:var(--deep);background:var(--blubg)}
+.gates span+span{border-left:1px solid var(--line)}
+@media(max-width:560px){.gates{grid-template-columns:repeat(2,minmax(0,1fr))}.gates span:nth-child(3){border-left:0}.gates span:nth-child(n+3){border-top:1px solid var(--line)}}
+.layers{margin:22px 0;display:grid;gap:8px}
+.layers div{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:13px 16px;font:15px/1.6 var(--sans)}
+.layers div:first-child{border-color:var(--red);background:var(--redbg)}
+.layers b{display:block;font-family:var(--serif);font-size:17px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0}
+.flow div{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:13px 14px;font:14px/1.55 var(--sans)}
 .flow b{display:block;font-size:15px;color:var(--deep);margin-bottom:2px}
-.flow .me{border-color:var(--acc);background:var(--accbg)}.flow .me b{color:var(--acc)}
+.flow .me{border-color:var(--red);background:var(--redbg)}.flow .me b{color:var(--red)}
 @media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 4px}
-.nums div{font-size:14px;color:var(--soft);line-height:1.4}
-.nums b{display:block;font-family:"Gowun Batang",serif;font-size:clamp(28px,5vw,40px);color:var(--acc);line-height:1.1}
-@media(max-width:560px){.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .flow.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .flow.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:600px){.flow.two,.flow.three{grid-template-columns:minmax(0,1fr)}}
-.tips{padding-left:22px;margin:16px 0}
-.check{list-style:none;padding-left:0;margin:10px 0 18px}
-.check li{position:relative;padding-left:30px;margin:8px 0}
-.check li::before{content:"";position:absolute;left:2px;top:5px;width:16px;height:16px;border:1.5px solid var(--acc);border-radius:4px}
-h4{margin:22px 0 4px;font-size:17px;font-family:"Gowun Batang",serif}
-.tips li{margin:10px 0;padding-left:4px}
-#glossary dl{margin:0}
-#glossary dt{font-weight:700;margin-top:14px}
-#glossary dd{margin:2px 0 0;color:var(--soft)}
-footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0 6px;border-top:2px solid var(--ink);padding-top:14px}
+.nums div{font:14px/1.45 var(--sans);color:var(--soft)}
+.nums b{display:block;font-family:var(--serif);font-size:clamp(30px,5vw,42px);color:var(--red);line-height:1.1;margin-bottom:4px}
+@media(max-width:560px){.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tips{padding-left:24px;margin:18px 0}
+.tips li{margin:12px 0;padding-left:4px}
+.tips li::marker{color:var(--red);font-weight:700;font-family:var(--sans)}
+.check{list-style:none;padding-left:0;margin:10px 0 20px;font-size:17px}
+.check li{position:relative;padding-left:32px;margin:9px 0}
+.check li::before{content:"";position:absolute;left:2px;top:8px;width:17px;height:17px;border:1.5px solid var(--red);border-radius:3px;background:var(--panel)}
+
+/* glossary */
+#gl{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0}
+#gl div{padding:14px 0;border-bottom:1px solid var(--line)}
+#gl dt{font-weight:700;font-size:18px}
+#gl dd{margin:2px 0 0;font:15px/1.7 var(--sans);color:var(--soft)}
+
+/* footer */
+footer{padding:56px 0 72px;font:15px/1.7 var(--sans);color:var(--soft)}
+footer .who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;color:var(--ink);margin-bottom:24px}
+footer .who b{font:700 22px var(--serif)}
+footer h4{font:700 13px var(--sans);color:var(--soft);margin:0 0 8px}
+.books{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.books a{display:block;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);text-decoration:none;font:700 16px/1.4 var(--serif)}
+.books a:hover{border-color:var(--red)}
+@media(max-width:600px){.books{grid-template-columns:minmax(0,1fr)}}
 .hits{margin-top:16px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
 .hits img{height:20px;width:auto;display:block}
-.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:2px solid var(--acc);box-shadow:0 -8px 24px rgba(0,0,0,.12);padding:18px 20px 24px;transform:translateY(110%);transition:transform .2s;z-index:10}
+
+/* term sheet */
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:3px solid var(--red);box-shadow:0 -10px 30px rgba(10,20,35,.16);padding:20px 22px calc(26px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .22s;z-index:10}
 .sheet.on{transform:none}
 @media(prefers-reduced-motion:reduce){.sheet{transition:none}}
-.sheet .in{max-width:720px;margin:0 auto;position:relative}
-.sheet h4{margin:0 0 6px;font-size:18px;font-family:"Gowun Batang",serif}
-.sheet p{margin:0;font-size:16px}
-.sheet button{position:absolute;top:-6px;right:-6px;width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:24px;cursor:pointer}
+.sheet .in{max-width:740px;margin:0 auto;position:relative}
+.sheet h4{margin:0 0 6px;font-size:20px;padding-right:44px}
+.sheet p{margin:0;font:16px/1.7 var(--sans)}
+.sheet button{position:absolute;top:-8px;right:-8px;width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:26px;cursor:pointer}
+@media print{.bar,.sheet,.hero .go,.hits{display:none}header.hero{background:none;color:#000}}
 </style>
 </head>
 <body>
 
-<header class="hero">
+<header class="hero" id="top">
  <div class="in">
   <div>
-   <h1>초안은 AI가,<br>결정은 교수가</h1>
+   <h1><span>초안은 AI가,</span><span class="two">결정은 교수가</span></h1>
    <p class="sub">대학 교수자를 위한 에이전틱 AI 안내서</p>
-   <p class="by">임태형 · 전주교육대학교</p>
+   <p class="by">글 임태형 (<a href="https://www.threads.com/@taehyeong_lim" target="_blank" rel="noopener">스레드 @taehyeong_lim</a>)<br>전주교육대학교 초등교육과</p>
+   <div class="go"><a class="btn pri" href="#intro">처음부터 읽기</a><a class="btn sec" href="#toc">차례 보기</a></div>
   </div>
-  <svg viewBox="0 0 440 300" role="img" aria-label="AI가 만든 초안 파일들이 교수의 확인 단계를 지나 결정된 한 장으로 모이는 그림">
-   <g fill="none" stroke="#6f8db3" stroke-width="2">
-    <rect x="20" y="40" width="110" height="70" rx="8" fill="#1f4a75"/>
-    <rect x="30" y="122" width="110" height="70" rx="8" fill="#1f4a75"/>
-    <rect x="20" y="204" width="110" height="70" rx="8" fill="#1f4a75"/>
+  <svg viewBox="0 0 460 360" role="img" aria-label="AI가 쓴 피드백 초안 위에 교수가 빨간 펜으로 고치고 확인 도장을 찍은 그림">
+   <g transform="rotate(-3 230 180)">
+    <rect x="44" y="28" width="360" height="300" rx="4" fill="#0e2338" opacity=".55" transform="translate(8 10)"/>
+    <rect x="44" y="28" width="360" height="300" rx="4" fill="#fbfbf9"/>
+    <text x="70" y="64" font-family="IBM Plex Sans KR,sans-serif" font-size="14" font-weight="700" fill="#18212f">피드백 초안.md</text>
+    <rect x="300" y="50" width="78" height="22" rx="11" fill="#e8edf3"/>
+    <text x="339" y="66" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-size="12" fill="#5f6878">AI 작성</text>
+    <path d="M70 82 H378" stroke="#dfe3e9"/>
+    <g fill="#cfd6df">
+     <rect x="70" y="102" width="270" height="9" rx="4.5"/><rect x="70" y="124" width="300" height="9" rx="4.5"/>
+     <rect x="70" y="146" width="210" height="9" rx="4.5"/><rect x="70" y="186" width="290" height="9" rx="4.5"/>
+     <rect x="70" y="208" width="240" height="9" rx="4.5"/><rect x="70" y="248" width="180" height="9" rx="4.5"/>
+     <rect x="70" y="270" width="120" height="9" rx="4.5"/>
+    </g>
+    <g fill="none" stroke="#c9341f" stroke-width="2.6" stroke-linecap="round">
+     <path d="M66 151 C130 147 220 152 286 148"/>
+     <path d="M292 142 l10 -16 m-10 16 l14 -6"/>
+     <ellipse cx="190" cy="212" rx="128" ry="17" transform="rotate(-1.5 190 212)"/>
+     <path d="M322 206 C340 196 352 190 362 182"/>
+    </g>
+    <text x="306" y="124" font-family="Gowun Batang,serif" font-size="16" font-weight="700" fill="#c9341f">구체적으로</text>
+    <text x="352" y="176" font-family="Gowun Batang,serif" font-size="16" font-weight="700" fill="#c9341f">근거?</text>
    </g>
-   <g fill="#c9d6e6" font-family="IBM Plex Sans KR,sans-serif" font-size="15">
-    <text x="36" y="70">퀴즈 초안</text><text x="36" y="94" font-size="12" fill="#8fa6c2">quiz.md</text>
-    <text x="46" y="152">피드백 초안</text><text x="46" y="176" font-size="12" fill="#8fa6c2">feedback.xlsx</text>
-    <text x="36" y="234">공지 초안</text><text x="36" y="258" font-size="12" fill="#8fa6c2">notice.md</text>
+   <g class="seal" transform="rotate(-12 360 286)">
+    <circle cx="360" cy="286" r="50" fill="none" stroke="#d23a24" stroke-width="5"/>
+    <circle cx="360" cy="286" r="41" fill="none" stroke="#d23a24" stroke-width="1.6"/>
+    <text x="360" y="280" text-anchor="middle" font-family="Gowun Batang,serif" font-size="25" font-weight="700" fill="#d23a24">교수</text>
+    <text x="360" y="309" text-anchor="middle" font-family="Gowun Batang,serif" font-size="25" font-weight="700" fill="#d23a24">확인</text>
    </g>
-   <g stroke="#8fa6c2" stroke-width="2" fill="none" stroke-dasharray="5 5">
-    <path d="M132 75 C190 75 190 150 228 150"/><path d="M142 157 L228 157"/><path d="M132 239 C190 239 190 164 228 164"/>
-   </g>
-   <circle cx="262" cy="157" r="34" fill="#fb923c"/>
-   <text x="262" y="153" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-size="14" font-weight="700" fill="#2a1406">교수</text>
-   <text x="262" y="171" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-size="12" fill="#2a1406">확인</text>
-   <path d="M298 157 L338 157" stroke="#fb923c" stroke-width="3"/><path d="M332 150 L342 157 L332 164" fill="none" stroke="#fb923c" stroke-width="3"/>
-   <rect x="348" y="112" width="78" height="92" rx="8" fill="#f3f5f8"/>
-   <path d="M364 158 l10 10 l22 -24" fill="none" stroke="#173a5e" stroke-width="4"/>
-   <text x="387" y="194" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-size="13" fill="#173a5e">게시</text>
   </svg>
  </div>
 </header>
+<div class="bar" id="bar" aria-hidden="true"><div class="in"><a class="bt" href="#top" tabindex="-1">초안은 AI가, 결정은 교수가</a><span class="cur" id="cur"></span><a class="tb" href="#toc" tabindex="-1">차례</a></div><i id="prog"></i></div>
 
 <div class="wrap">
 <nav class="toc" id="toc">
  <h2>차례</h2>
  <ol>
-  <li><a href="#intro">들어가며: 월 3만원짜리 조교를 들인 두 학기</a></li>
+  <li><a href="#intro"><span class="n"></span><span>들어가며: 월 3만원짜리 조교를 들인 두 학기</span></a></li>
   <li class="part">1부 무엇이 바뀌었나</li>
-  <li><a href="#ch1">1장 도구에서 조교로</a></li>
-  <li><a href="#ch2">2장 세 개의 문턱</a></li>
+  <li><a href="#ch1"><span class="n">1</span><span>도구에서 조교로</span></a></li>
+  <li><a href="#ch2"><span class="n">2</span><span>세 개의 문턱</span></a></li>
   <li class="part">2부 교수의 일에 들이기</li>
-  <li><a href="#ch3">3장 강의자료</a></li><li><a href="#ch4">4장 학습자 응대</a></li><li><a href="#ch5">5장 채점과 피드백</a></li><li><a href="#ch6">6장 행정 문서</a></li><li><a href="#ch7">7장 업무용 작은 앱</a></li>
+  <li><a href="#ch3"><span class="n">3</span><span>강의자료</span></a></li><li><a href="#ch4"><span class="n">4</span><span>학습자 응대</span></a></li><li><a href="#ch5"><span class="n">5</span><span>채점과 피드백</span></a></li><li><a href="#ch6"><span class="n">6</span><span>행정 문서</span></a></li><li><a href="#ch7"><span class="n">7</span><span>업무용 작은 앱</span></a></li>
   <li class="part">3부 조교 하나 두기</li>
-  <li><a href="#ch8">8장 세 사례</a></li><li><a href="#ch9">9장 어떻게 돌아가나</a></li><li><a href="#ch10">10장 만들기 6단계</a></li>
+  <li><a href="#ch8"><span class="n">8</span><span>세 사례</span></a></li><li><a href="#ch9"><span class="n">9</span><span>어떻게 돌아가나</span></a></li><li><a href="#ch10"><span class="n">10</span><span>만들기 6단계</span></a></li>
   <li class="part">4부 지켜야 할 선</li>
-  <li><a href="#ch11">11장 수업은 어떻게 바뀌나</a></li><li><a href="#ch12">12장 학생 정보와 책임</a></li><li><a href="#ch13">13장 연구에 쓸 때</a></li>
-  <li class="part">끝맺음</li>
-  <li><a href="#outro">마치며: 첫 달 세 가지와 일곱 가지 조언</a></li>
-  <li><a href="#glossary">부록: 용어 사전</a></li>
-  <li><a href="#appendix">부록: 요금 스냅샷과 시작 체크리스트</a></li>
+  <li><a href="#ch11"><span class="n">11</span><span>수업은 어떻게 바뀌나</span></a></li><li><a href="#ch12"><span class="n">12</span><span>학생 정보와 책임</span></a></li><li><a href="#ch13"><span class="n">13</span><span>연구에 쓸 때</span></a></li>
+  <li class="part">마치며와 부록</li>
+  <li><a href="#outro"><span class="n"></span><span>마치며: 첫 달 세 가지와 일곱 가지 조언</span></a></li>
+  <li><a href="#appendix"><span class="n"></span><span>부록: 요금 스냅샷과 시작 체크리스트</span></a></li>
+  <li><a href="#glossary"><span class="n"></span><span>부록: 용어 사전</span></a></li>
  </ol>
 </nav>
 
 <section class="ch" id="intro">
- <p class="kicker">들어가며</p>
- <h2>월 3만원짜리 조교를 들인 두 학기</h2>
+<div class="chead"><div><p class="kicker">들어가며</p><h2>월 3만원짜리 조교를 들인 두 학기</h2></div></div>
  <p>2026년 한 해 동안 저는 수업 조교를 하나 두고 일했습니다. 사람이 아니라 <button class="term" data-t="agent">에이전트</button>입니다. 매달 3만원 남짓 내는 요금제 위에서, 제 컴퓨터의 수업 폴더를 열어 놓고 일하는 AI였습니다.</p>
  <p>1학기에는 14학점, 열 개 분반에서 220명이 넘는 학생을 만났습니다. 2학기에는 두 기관에서 세 과목, 다섯 분반을 맡았습니다. 강의 녹화본에 자막을 다는 일, 손글씨 과제를 읽어 정리하는 일, 학생마다 피드백 초안을 쓰는 일이 그 조교에게 갔습니다.</p>
- <p>한 장면을 예로 들겠습니다. 56분짜리 Zoom 녹화본을 맡기자 조교는 받아쓰기 947줄을 만들고, 그 가운데 89곳을 고쳤습니다. '파워셸'이 '파워셀'로 적혀 있는 식이었지요. 그렇게 다듬은 자막이 749개였습니다. 자막을 영상에 입히는 렌더링은 6분 남짓 걸렸습니다. 같은 일을 제 손으로 했다면 훨씬 오래 걸렸을 겁니다.</p>
+ <p>한 장면을 예로 들겠습니다. 56분짜리 Zoom 녹화본을 맡기자 조교는 받아쓰기 947줄을 만들고, 그 가운데 89곳을 고쳤습니다. '파워셸'이 '파워셀'로 적혀 있는 식이었지요. 그렇게 다듬은 자막이 749개였습니다. 자막을 영상에 입히는 렌더링은 6분 남짓 걸렸습니다. 같은 일을 제 손으로 했다면 이보다 오래 걸렸을 겁니다. 다만 아낀 시간을 따로 재지는 않았습니다.</p>
  <p>그런데 이 장면에서 더 중요한 숫자는 89입니다. 받아쓰기는 빠르고 많았지만 틀린 곳도 89곳이나 있었습니다. 그리고 제가 수업 중에 잘못 말한 곳을 바로잡는 정정 문구는 제가 확인한 뒤에야 자막에 들어갔습니다. 이 책의 제목은 여기서 나왔습니다. <strong>초안은 AI가 쓰고, 결정은 교수가 합니다.</strong></p>
 
  <h3>이 책이 다루는 것</h3>
@@ -195,14 +279,13 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
 
  <h3>읽는 방법</h3>
  <p>1부는 무엇이 바뀌었는지를, 2부는 교수의 일 다섯 가지에 AI를 들이는 법을 다룹니다. 3부는 제가 두 학기 동안 조교를 직접 운영한 기록이고, 4부는 수업과 학생 정보, 연구에서 지켜야 할 선입니다. 순서대로 읽어도 되고, 지금 급한 일이 있는 장부터 펼쳐도 됩니다.</p>
- <p>밑줄 친 낱말을 누르면 화면 아래에 뜻이 뜹니다. 장마다 끝에 한 줄 요약과 남은 질문을 붙였습니다.</p>
+ <p>밑줄 친 낱말을 누르면 화면 아래에 뜻이 뜹니다. 1장부터 13장까지 장마다 끝에 한 줄 요약과 남은 질문을 붙였습니다.</p>
  <p class="note">요금과 제품 이름은 2026년 11월에 확인한 것입니다. 이 분야는 빨리 바뀌니, 숫자는 그 무렵의 기록으로 읽어 주세요.</p>
- <a class="next" href="#ch1">→ 1장에서는 챗봇과 에이전트가 어떻게 다른지 봅니다</a>
+ <a class="next" href="#ch1">1장에서는 챗봇과 에이전트가 어떻게 다른지 봅니다</a>
 </section>
 
 <section class="ch" id="ch1">
- <p class="kicker">1부 무엇이 바뀌었나 · 1장</p>
- <h2>도구에서 조교로</h2>
+<div class="chead"><p class="no" aria-hidden="true">1</p><div><p class="kicker">1부 무엇이 바뀌었나<span class="sr"> 1장</span></p><h2>도구에서 조교로</h2></div></div>
  <p>집에 청소기가 두 대 있다고 해 봅시다. 하나는 무선청소기이고 하나는 로봇청소기입니다. 무선청소기는 가볍고 힘이 좋지만, 내가 들고 밀어야 움직입니다. 로봇청소기는 집의 지도를 그리고, 스스로 방을 돌고, 끝나면 어디를 청소했는지 알려 줍니다.</p>
  <p>2023년부터 우리가 써 온 ChatGPT 같은 채팅형 AI는 무선청소기에 가깝습니다. 내가 묻고, 답을 받고, 그 답을 복사해 한글 파일이나 PPT에 붙입니다. 일의 순서를 정하고 손을 움직이는 건 여전히 나입니다. 2025년 무렵부터 널리 쓰이기 시작한 <button class="term" data-t="agent">에이전트</button>는 로봇청소기 쪽입니다. 목표를 주면 스스로 계획을 세우고, 내 컴퓨터의 파일을 열고, 여러 단계를 거쳐 결과물을 파일로 남깁니다.</p>
 
@@ -247,12 +330,11 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
 
  <div class="box sum"><b>한 줄 요약</b>에이전트는 묻는 대로 답하는 도구가 아니라 맡긴 일을 파일로 끝내 두는 조교이고, 그 결과를 확인하고 결정하는 일은 교수에게 남는다.</div>
  <div class="box q"><b>이 장이 남긴 질문</b><ul><li>지난 학기 내가 한 일 가운데, 초안만 있었어도 훨씬 빨랐을 일은 무엇이었나?</li><li>조교가 틀렸을 때 내가 알아챌 수 있는 일과 알아채기 어려운 일은 어떻게 다른가?</li></ul></div>
- <a class="next" href="#ch2">→ 2장에서는 많은 교수가 걸려 넘어지는 세 개의 문턱을 봅니다</a>
+ <a class="next" href="#ch2">2장에서는 많은 교수가 걸려 넘어지는 세 개의 문턱을 봅니다</a>
 </section>
 
 <section class="ch" id="ch2">
- <p class="kicker">1부 무엇이 바뀌었나 · 2장</p>
- <h2>세 개의 문턱</h2>
+<div class="chead"><p class="no" aria-hidden="true">2</p><div><p class="kicker">1부 무엇이 바뀌었나<span class="sr"> 2장</span></p><h2>세 개의 문턱</h2></div></div>
  <p>특강을 다니며 가장 많이 듣는 말은 "좋은 건 알겠는데 손이 안 간다"입니다. 들여다보면 손이 안 가는 이유는 대개 세 가지로 모입니다. 기술, 비용, 습관입니다.</p>
 
  <h3>첫째 문턱, 기술</h3>
@@ -267,7 +349,7 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
    <tr><td>왕초보</td><td>무료</td><td>0원</td></tr>
    <tr><td>초보</td><td>Plus · Pro ($20)</td><td>약 3만원</td></tr>
    <tr><td>중수</td><td>Pro 100 · Max ($100)</td><td>약 15만원</td></tr>
-   <tr><td>중수 이상</td><td>Pro 200 + Ultra ($200)</td><td>약 60만원</td></tr>
+   <tr><td>중수 이상</td><td>Pro 200 + Ultra ($200짜리 두 개)</td><td>약 60만원</td></tr>
   </tbody>
  </table></div>
  <p class="note">2026년 11월 미국 정가 기준, 1달러 1,345원, 부가세 포함으로 계산했습니다.</p>
@@ -315,23 +397,17 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
   </tbody>
  </table></div>
  <p>1단계와 2단계는 비교적 순탄합니다. 3단계에서 큰 문 하나가 버티고 있습니다. 제가 <button class="term" data-t="gate">수문장</button>이라고 부르는 단계입니다.</p>
- <div class="steps" aria-label="수문장을 이루는 네 가지">
-  <div><span>깃허브</span><i style="width:100%"></i></div>
-  <div><span>백엔드 API</span><i style="width:100%"></i></div>
-  <div><span>데이터베이스</span><i style="width:100%"></i></div>
-  <div><span>Vercel 배포</span><i style="width:100%"></i></div>
- </div>
+ <div class="gates" role="list" aria-label="수문장을 이루는 네 가지"><span role="listitem">깃허브</span><span role="listitem">백엔드 API</span><span role="listitem">데이터베이스</span><span role="listitem">Vercel 배포</span></div>
  <p>내가 만든 도구를 학생이나 동료도 쓰게 하려면 이 네 가지를 한꺼번에 만나게 됩니다. 코드를 보관하는 <button class="term" data-t="github">깃허브</button>, 다른 서비스와 이어 주는 <button class="term" data-t="api">API</button>, 기록을 저장하는 데이터베이스(Supabase나 Firebase), 그리고 웹에 올려 주는 Vercel입니다. 여기서 많은 분이 멈춥니다.</p>
- <p>제 조언은 하나입니다. 수문장은 빠르게 넘어가는 편이 이득입니다. 네 가지를 다 이해하려 하지 말고, 에이전트에게 맡기면서 한 번 끝까지 통과해 보는 겁니다. 한 번 넘고 나면 다음부터는 같은 길을 반복할 뿐입니다. 이 과정은 7장과 10장에서 실제로 걸어 봅니다.</p>
+ <p>제 조언은 하나입니다. 수문장은 빠르게 넘어가는 편이 이득입니다. 네 가지를 다 이해하려 하지 말고, 에이전트에게 맡기면서 한 번 끝까지 통과해 보는 겁니다. 한 번 넘고 나면 다음부터는 같은 길을 반복할 뿐입니다. 이 과정은 7장과 10장에서 다시 짚습니다.</p>
 
  <div class="box sum"><b>한 줄 요약</b>에이전트 앞의 문턱은 기술, 비용, 습관 세 가지이고, 가장 높은 것은 습관이니 이번 주에 일 하나만 맡겨 보는 데서 시작한다.</div>
  <div class="box q"><b>이 장이 남긴 질문</b><ul><li>세 문턱 가운데 지금 나를 붙잡고 있는 것은 무엇인가?</li><li>이번 주에 조교에게 맡겨 볼 일 하나를 고른다면 무엇인가?</li></ul></div>
- <a class="next" href="#ch3">→ 2부 3장에서는 강의자료부터 조교에게 맡겨 봅니다</a>
+ <a class="next" href="#ch3">2부 3장에서는 강의자료부터 조교에게 맡겨 봅니다</a>
 </section>
 
 <section class="ch" id="ch3">
- <p class="kicker">2부 교수의 일에 들이기 · 3장</p>
- <h2>강의자료</h2>
+<div class="chead"><p class="no" aria-hidden="true">3</p><div><p class="kicker">2부 교수의 일에 들이기<span class="sr"> 3장</span></p><h2>강의자료</h2></div></div>
  <p>2부에서는 교수의 일 다섯 가지를 하나씩 조교에게 맡겨 봅니다. 강의자료, 학습자 응대, 채점과 피드백, 행정 문서, 그리고 업무용 작은 앱입니다. 장마다 같은 물음을 던집니다. 무엇을 맡기고, 어디서 확인하나.</p>
  <p>첫 번째는 강의자료입니다. 가장 맡기기 쉽고, 효과도 가장 빨리 보이는 일입니다.</p>
 
@@ -358,12 +434,11 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
 
  <div class="box sum"><b>한 줄 요약</b>강의안을 먼저 마크다운으로 바꿔 두면 요약, 퀴즈, 용어 카드가 한 원본에서 이어지고, 교수는 정답과 근거와 표기를 확인한다.</div>
  <div class="box q"><b>이 장이 남긴 질문</b><ul><li>다음 주 강의안으로 가장 먼저 만들어 보고 싶은 자료는 무엇인가?</li><li>퀴즈 정답을 내가 직접 풀어 볼 시간은 어디서 낼 것인가?</li></ul></div>
- <a class="next" href="#ch4">→ 4장에서는 학생들의 질문과 메시지를 다룹니다</a>
+ <a class="next" href="#ch4">4장에서는 학생들의 질문과 메시지를 다룹니다</a>
 </section>
 
 <section class="ch" id="ch4">
- <p class="kicker">2부 교수의 일에 들이기 · 4장</p>
- <h2>학습자 응대</h2>
+<div class="chead"><p class="no" aria-hidden="true">4</p><div><p class="kicker">2부 교수의 일에 들이기<span class="sr"> 4장</span></p><h2>학습자 응대</h2></div></div>
  <p>수강생이 수십 명을 넘어가면 응대 자체가 큰일이 됩니다. 진도가 늦은 학생에게 연락하고, 게시판 질문에 답하고, 같은 질문에 또 답합니다. 특히 원격 수업이나 대형 강의에서는 이 일이 수업 준비보다 많은 시간을 먹기도 합니다.</p>
 
  <h3>진도에 따라 다른 메시지</h3>
@@ -388,17 +463,16 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
 
  <div class="box sum"><b>한 줄 요약</b>조교는 학생을 나누고 질문을 묶고 답의 초안을 쓰며, 교수는 사실과 어조를 확인한 뒤 직접 보낸다.</div>
  <div class="box q"><b>이 장이 남긴 질문</b><ul><li>지난 학기 게시판에서 가장 많이 받은 질문 세 가지는 무엇이었나?</li><li>학생 명단을 조교에게 줄 때 무엇을 가리고 줄 것인가?</li></ul></div>
- <a class="next" href="#ch5">→ 5장에서는 가장 조심스러운 일, 채점과 피드백을 봅니다</a>
+ <a class="next" href="#ch5">5장에서는 가장 조심스러운 일, 채점과 피드백을 봅니다</a>
 </section>
 
 <section class="ch" id="ch5">
- <p class="kicker">2부 교수의 일에 들이기 · 5장</p>
- <h2>채점과 피드백</h2>
+<div class="chead"><p class="no" aria-hidden="true">5</p><div><p class="kicker">2부 교수의 일에 들이기<span class="sr"> 5장</span></p><h2>채점과 피드백</h2></div></div>
  <p>채점은 조교에게 맡기고 싶은 일 1순위이면서, 가장 조심해야 하는 일입니다. 학생에게 점수는 결과이고, 결과에는 책임이 따릅니다.</p>
 
  <h3>같은 답안, 다른 점수</h3>
  <p>제 수업의 학생 57명 답안으로 실험해 본 적이 있습니다. 같은 모델에게 같은 답안을 세 번 채점시켰더니, 학생의 14~21%가 회차마다 다른 점수를 받았습니다. 답안은 그대로인데 점수가 흔들린 겁니다.</p>
- <p>흔들림은 모델에 따라서도 달랐습니다. 같은 답안을 반복 채점해 점수가 완전히 일치한 비율이 작은 모델은 76%, 큰 모델은 95%였습니다.</p>
+ <p>흔들림은 모델에 따라서도 달랐습니다. 다른 실험에서 같은 답안을 반복 채점해 점수가 완전히 일치한 비율이 작은 모델은 76%, 큰 모델은 95%였습니다.</p>
  <div class="steps" aria-label="모델 크기에 따른 반복 채점 완전 일치율">
   <div><span>작은 모델 76%</span><i style="width:76%"></i></div>
   <div><span>큰 모델 95%</span><i style="width:95%"></i></div>
@@ -408,22 +482,21 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
  <p>여기서 배울 점은 세 가지입니다. 하나, 채점을 맡기려면 루브릭을 항목별로 잘게 나눠야 합니다. 둘, 여러 모델로 여러 번 채점하고 어떻게 모을지 규칙을 미리 정해 둡니다. 점수가 서로 다른 답안은 평균을 내지 말고 교수가 직접 봅니다. 셋, 그렇게 해도 조교의 점수는 그대로 성적이 될 수 없습니다. 숫자가 나왔다고 검증된 것은 아닙니다.</p>
 
  <h3>점수보다 피드백</h3>
- <p>그래서 저는 조교에게 점수보다 피드백을 맡깁니다. 루브릭의 항목마다 학생 글에서 잘된 곳과 고칠 곳을 짚게 하고, 그걸 학생에게 돌려줄 문장으로 다듬게 합니다. 이 피드백은 성적에 반영하지 않는 참고자료라고 학생에게 분명히 밝힙니다.</p>
+ <p>그래서 저는 조교에게 점수보다 피드백을 맡깁니다. 루브릭의 항목마다 학생 글에서 잘된 곳과 고칠 곳을 짚게 하고, 그걸 학생에게 돌려줄 문장으로 다듬게 합니다. 이 피드백은 성적에 반영하지 않는 참고 자료라고 학생에게 분명히 밝힙니다.</p>
  <div class="box scene"><b>가상의 장면</b> 감상문 30편과 4개 항목 루브릭을 조교에게 줍니다. 조교는 학생마다 항목별 근거 문장과 피드백 초안을 정리한 엑셀 한 장을 만듭니다. 교수는 그 표를 훑으며 근거가 엉뚱한 줄을 찾아 고치고, 점수는 직접 매깁니다.</div>
  <p>수업 시간 안에 피드백을 돌려줄 수도 있습니다. 제 수업에서는 60분 차시를 이론 20분, 글쓰기 25분, 피드백 15분으로 나눈 적이 있습니다. 학생들이 패들릿에 올린 글을 조교가 읽어 피드백 초안을 만들고, 저는 그 초안을 확인해 수업이 끝나기 전에 돌려주었습니다. 4주차 한 분반에서는 19편이었습니다.</p>
 
  <h3>어디서 확인하나</h3>
- <p>피드백에서 확인할 곳은 세 가지입니다. 근거가 그 학생의 글에 실제로 있는지, 일부러 틀린 답을 맞다고 하지 않았는지, 그리고 말투가 학생을 깎아내리지 않는지입니다. 조교는 칭찬을 부풀리거나, 반대로 사소한 흠을 크게 지적하기도 합니다. 처음 몇 번은 모든 피드백을 읽고, 조교의 버릇이 보이면 지시문에 하지 말 표현을 적어 둡니다.</p>
+ <p>피드백에서 확인할 곳은 세 가지입니다. 근거가 그 학생의 글에 실제로 있는지, 틀린 답을 맞다고 하지 않았는지, 그리고 말투가 학생을 깎아내리지 않는지입니다. 조교는 칭찬을 부풀리거나, 반대로 사소한 흠을 크게 지적하기도 합니다. 처음 몇 번은 모든 피드백을 읽고, 조교의 버릇이 보이면 지시문에 쓰지 말아야 할 표현을 적어 둡니다.</p>
  <p>맡겨도 책임은 넘어가지 않습니다. 학생이 피드백에 이의를 제기하면 답하는 사람은 교수입니다.</p>
 
  <div class="box sum"><b>한 줄 요약</b>AI의 채점은 같은 답안에도 흔들리니 점수는 교수가 매기고, 조교에게는 항목별 루브릭에 따른 피드백 초안을 맡긴다.</div>
  <div class="box q"><b>이 장이 남긴 질문</b><ul><li>내 과제의 루브릭은 항목별로 충분히 잘게 나뉘어 있는가?</li><li>학생에게 AI가 쓴 피드백이라는 사실을 어떻게 알릴 것인가?</li></ul></div>
- <a class="next" href="#ch6">→ 6장에서는 교수의 또 다른 일, 행정 문서를 봅니다</a>
+ <a class="next" href="#ch6">6장에서는 교수의 또 다른 일, 행정 문서를 봅니다</a>
 </section>
 
 <section class="ch" id="ch6">
- <p class="kicker">2부 교수의 일에 들이기 · 6장</p>
- <h2>행정 문서</h2>
+<div class="chead"><p class="no" aria-hidden="true">6</p><div><p class="kicker">2부 교수의 일에 들이기<span class="sr"> 6장</span></p><h2>행정 문서</h2></div></div>
  <p>교수의 일에는 가르치고 연구하는 것 말고도 서류가 많습니다. 실습비 집행계획서, 결과보고서, 기안문, 연구윤리 심의 신청서. 내용은 머릿속에 다 있는데 양식에 옮기는 데 시간이 듭니다. 조교가 가장 고마운 순간이 여기입니다.</p>
 
  <h3>메모에서 양식으로</h3>
@@ -433,16 +506,15 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
 
  <h3>어디서 확인하나</h3>
  <p>행정 문서에서 확인할 것은 숫자와 칸입니다. 합계는 반드시 직접 검산합니다. 조교는 계산을 맞게 해 놓고도 다른 칸에 옮겨 적으면서 틀리기도 합니다. 그리고 모든 칸이 채워졌는지, 엉뚱한 칸에 들어간 내용은 없는지 봅니다. 서식의 표 모양이 깨지지 않았는지도 한 번 열어 봅니다.</p>
- <p>무엇보다 서류를 내는 사람은 교수입니다. 연구윤리 심의 신청서처럼 책임이 따르는 서류는 조교가 채운 초안을 바탕으로 교수가 문장 하나하나를 확인하고 제출합니다. 이 이야기는 13장에서 다시 합니다.</p>
+ <p>무엇보다 서류를 내는 사람은 교수입니다. 연구윤리 심의 신청서처럼 책임이 따르는 서류는 조교가 채운 초안을 바탕으로 교수가 문장 하나하나를 확인하고 제출합니다. 연구에서 AI를 쓸 때의 책임은 13장에서 다시 다룹니다.</p>
 
  <div class="box sum"><b>한 줄 요약</b>아는 내용을 메모로 적어 빈 양식과 함께 맡기면 조교가 칸을 채우고, 교수는 숫자를 검산하고 칸을 확인한 뒤 직접 낸다.</div>
  <div class="box q"><b>이 장이 남긴 질문</b><ul><li>매 학기 되풀이해 쓰는 서류는 무엇이 있나?</li><li>그 서류에 들어갈 내용을 메모로 적는 데 몇 분이 걸리나?</li></ul></div>
- <a class="next" href="#ch7">→ 7장에서는 한 걸음 더 나가 작은 앱을 만들어 봅니다</a>
+ <a class="next" href="#ch7">7장에서는 한 걸음 더 나가 작은 앱을 만들어 봅니다</a>
 </section>
 
 <section class="ch" id="ch7">
- <p class="kicker">2부 교수의 일에 들이기 · 7장</p>
- <h2>업무용 작은 앱</h2>
+<div class="chead"><p class="no" aria-hidden="true">7</p><div><p class="kicker">2부 교수의 일에 들이기<span class="sr"> 7장</span></p><h2>업무용 작은 앱</h2></div></div>
  <p>앞의 네 장은 조교에게 파일을 만들게 하는 일이었습니다. 이번에는 조교에게 도구를 만들게 합니다. 2장에서 말한 '만들어 쓰는 사람'으로 넘어가는 첫걸음입니다.</p>
 
  <h3>표가 앱이 되는 순간</h3>
@@ -455,17 +527,16 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
  <div class="box mine"><b>제 해석</b> 작은 앱의 진짜 위험은 오류가 날 때가 아니라 오류 없이 틀린 숫자를 보여 줄 때입니다. 빨간 경고가 뜨면 누구나 고치지만, 그럴듯한 합계가 조용히 틀려 있으면 아무도 모릅니다. 그래서 정답을 아는 작은 자료로 먼저 시험해 보는 습관이 중요합니다.</div>
 
  <h3>나만 쓰는 앱과 남도 쓰는 앱</h3>
- <p>내 컴퓨터에서 나만 쓰는 앱은 여기까지면 충분합니다. 그런데 학생이나 동료도 이 앱을 쓰게 하려면 2장에서 말한 <button class="term" data-t="gate">수문장</button>을 만나게 됩니다. 저장소, 서버와의 연결, 데이터베이스, 배포입니다. 학생 정보가 들어가는 앱이라면 누가 볼 수 있는지도 정해야 합니다. 이 길은 3부에서 제가 만든 조교를 예로 들어 끝까지 걸어 봅니다.</p>
+ <p>내 컴퓨터에서 나만 쓰는 앱은 여기까지면 충분합니다. 그런데 학생이나 동료도 이 앱을 쓰게 하려면 2장에서 말한 <button class="term" data-t="gate">수문장</button>을 만나게 됩니다. 저장소, 서버와의 연결, 데이터베이스, 배포입니다. 학생 정보가 들어가는 앱이라면 누가 볼 수 있는지도 정해야 합니다. 이 길이 실제로 어떤 모습인지는 3부에서 제가 만든 조교를 예로 들어 봅니다.</p>
 
  <div class="box sum"><b>한 줄 요약</b>엑셀로 하던 반복 계산은 말로 설명해 작은 앱으로 바꿀 수 있고, 교수는 정답을 아는 작은 자료로 앱의 숫자를 먼저 시험한다.</div>
  <div class="box q"><b>이 장이 남긴 질문</b><ul><li>내가 매 학기 같은 계산을 되풀이하는 표는 무엇인가?</li><li>그 표로 앱을 만든다면 정답을 아는 시험 자료는 어떻게 만들 것인가?</li></ul></div>
- <a class="next" href="#ch8">→ 3부 8장에서는 제가 두 학기 동안 둔 조교의 세 사례를 봅니다</a>
+ <a class="next" href="#ch8">3부 8장에서는 제가 두 학기 동안 둔 조교의 세 사례를 봅니다</a>
 </section>
 
 <section class="ch" id="ch8">
- <p class="kicker">3부 조교 하나 두기 · 8장</p>
- <h2>세 사례</h2>
- <p>3부는 제가 두 학기 동안 실제로 운영한 조교의 기록입니다. 2026년 1학기와 2학기, 2학기에는 두 기관에서 세 과목 다섯 분반을 이 조교와 함께 꾸렸습니다. Claude Code에 직접 만든 수업 관리 프로그램을 연결해 출결, 과제, 피드백, 성적 자료를 다루게 했습니다.</p>
+<div class="chead"><p class="no" aria-hidden="true">8</p><div><p class="kicker">3부 조교 하나 두기<span class="sr"> 8장</span></p><h2>세 사례</h2></div></div>
+ <p>3부는 제가 2026년 1학기와 2학기, 두 학기 동안 실제로 운영한 조교의 기록입니다. 2학기에는 두 기관에서 세 과목 다섯 분반을 이 조교와 함께 꾸렸습니다. Claude Code에 직접 만든 수업 관리 프로그램을 연결해 출결, 과제, 피드백, 성적 자료를 다루게 했습니다.</p>
  <p>원칙은 처음부터 하나였습니다. 결정권자는 한 명, 교수입니다. 출결과 점수와 게시는 제가 정하고, 자료를 바꾸는 일은 모두 제 확인을 거칩니다. 세 사례를 차례로 보겠습니다.</p>
 
  <h3>사례 1. 녹화 강의</h3>
@@ -485,7 +556,7 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
   </tbody>
  </table></div>
  <p>56분 녹화 한 편에서 받아쓰기는 947줄이 나왔고, 조교는 그중 89곳을 고쳤습니다. '파워셀'을 '파워셸'로, '코덱스 에이브이'를 '코덱스 앱이'로 바로잡는 식입니다. 최종 자막은 749개, 렌더링은 6분 남짓 걸렸습니다. 2시간짜리 수업도 받아쓰기는 10분 정도면 끝났습니다.</p>
- <p>제가 가장 아끼는 장치는 정정 안내줄입니다. 수업 중에 제가 "cd는 한 칸 내리기"라고 잘못 말한 곳이 있었습니다. 조교는 말한 자막은 그대로 두고, 그 자리에 '정정: cd ..은 상위 폴더로 한 칸 올라가기'라는 노란 안내줄을 붙이자고 제안했습니다. 학생이 받아 적을 사실 오류에만 붙이고, 문구는 제가 확인한 뒤에 넣습니다.</p>
+ <p>제가 가장 아끼는 장치는 정정 안내줄입니다. 수업 중에 제가 "cd ..는 한 칸 내려가기"라고 잘못 말한 곳이 있었습니다. 조교는 말한 자막은 그대로 두고, 그 자리에 '정정: cd ..은 상위 폴더로 한 칸 올라가기'라는 노란 안내줄을 붙이자고 제안했습니다. 학생이 받아 적을 사실 오류에만 붙이고, 문구는 제가 확인한 뒤에 넣습니다.</p>
  <p>혼자 찍은 10주차 강의는 편집까지 맡겼습니다. 30분 28초짜리 영상이 28분 36초가 되었고, 챕터 카드 7장, 설명 카드 8개, 화면 확대 5곳, 말 없는 구간 빨리 감기 17곳, 자막 328개가 들어갔습니다. 조교는 편집 목록을 먼저 보여 주고, 카드 문구와 음량은 제가 확인한 뒤에야 렌더링했습니다.</p>
 
  <h3>사례 2. 손글씨 평가지</h3>
@@ -512,12 +583,11 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
 
  <div class="box sum"><b>한 줄 요약</b>녹화 강의, 손글씨 평가지, 패들릿 피드백에서 조교는 반복 작업을 맡고, 학생에게 보이는 모든 것은 교수 확인 뒤에만 나갔다.</div>
  <div class="box q"><b>이 장이 남긴 질문</b><ul><li>내 수업에서 매주 되풀이되는 일 가운데 이 세 사례와 닮은 것은 무엇인가?</li><li>학생에게 나가기 전에 내가 반드시 보아야 할 지점은 어디인가?</li></ul></div>
- <a class="next" href="#ch9">→ 9장에서는 이 조교가 안에서 어떻게 돌아가는지 봅니다</a>
+ <a class="next" href="#ch9">9장에서는 이 조교가 안에서 어떻게 돌아가는지 봅니다</a>
 </section>
 
 <section class="ch" id="ch9">
- <p class="kicker">3부 조교 하나 두기 · 9장</p>
- <h2>어떻게 돌아가나</h2>
+<div class="chead"><p class="no" aria-hidden="true">9</p><div><p class="kicker">3부 조교 하나 두기<span class="sr"> 9장</span></p><h2>어떻게 돌아가나</h2></div></div>
  <p>8장의 사례가 겉모습이라면, 이 장은 속입니다. 코드를 읽을 필요는 없습니다. 어떤 층이 있고, 일이 어떤 순서로 흐르고, 무엇이 남는지만 보면 됩니다.</p>
 
  <h3>네 개의 층</h3>
@@ -539,7 +609,7 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
   <div><b>5 적용</b>승인이 나야 올린다. 그새 웹이 바뀌었으면 거절된다</div>
   <div><b>6 기록</b>운영노트, 절차서, 변경 이력에 남긴다</div>
  </div>
- <p>조회나 분석만 할 때는 2~5단계 없이 바로 보고합니다. 6단계의 기록은 다음 세션의 조교가 읽고 이어서 일하는 바탕이 됩니다.</p>
+ <p>조회나 분석만 할 때는 3~5단계 없이 바로 보고합니다. 6단계의 기록은 다음 세션의 조교가 읽고 이어서 일하는 바탕이 됩니다.</p>
 
  <h3>수업 자료를 데이터베이스로</h3>
  <p>두 학기를 지나며 수업 자료는 표 24개짜리 데이터베이스가 되었습니다.</p>
@@ -565,7 +635,7 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
    <tr><th>운영노트</th><td>과목별 결정. 교수가 확정한 결정은 그 자리에서 기록한다</td></tr>
   </tbody>
  </table></div>
- <p>그래서 "교방공 브리핑해 줘"라고 하면 조교는 지금이 몇 주차인지, 처리 안 된 일이 무엇인지, 결석이 쌓여 먼저 살필 학생이 누구인지 정리해 보고합니다.</p>
+ <p>그래서 "교방공(교육방법 및 교육공학) 브리핑해 줘"라고 하면 조교는 지금이 몇 주차인지, 처리 안 된 일이 무엇인지, 결석이 쌓여 먼저 살필 학생이 누구인지 정리해 보고합니다.</p>
 
  <h3>두 학기의 숫자</h3>
  <div class="nums">
@@ -575,16 +645,15 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
   <div><b>11</b>운영 런북</div>
  </div>
  <p class="note">2026년 10월 기준입니다.</p>
- <p>규칙 20개는 모두 운영하다 드러난 위험에서 나왔습니다. 그리고 두 학기 동안 배운 가장 중요한 한 가지는 이것입니다. 가장 위험한 결함은 프로그램이 멈추는 것이 아니라 오류 표시 없이 틀린 기록 한 건입니다. 그 기록은 성적에 그대로 남습니다. 테스트를 218개에서 1,623개로 늘린 이유가 여기에 있습니다.</p>
+ <p>규칙 20개는 모두 운영하다 드러난 위험에서 나왔습니다. 그리고 두 학기 동안 배운 가장 중요한 한 가지는 이것입니다. 가장 위험한 결함은 프로그램이 멈추는 것이 아니라, 오류 표시 없이 남은 틀린 기록 한 건입니다. 그 기록은 성적에 그대로 남습니다. 테스트를 218개에서 1,623개로 늘린 이유가 여기에 있습니다.</p>
 
  <div class="box sum"><b>한 줄 요약</b>조교는 교수 확인을 사이에 둔 여섯 단계로 자료를 바꾸고, 지우지 않는 데이터베이스와 네 가지 기록 파일 위에서 학기를 이어 간다.</div>
  <div class="box q"><b>이 장이 남긴 질문</b><ul><li>내 수업 자료 가운데 한곳에 모아 두면 좋을 것은 무엇인가?</li><li>조교가 오류 없이 틀린 기록을 남긴다면 나는 어떻게 알아챌 수 있을까?</li></ul></div>
- <a class="next" href="#ch10">→ 10장에서는 이런 조교를 처음 만드는 순서를 봅니다</a>
+ <a class="next" href="#ch10">10장에서는 이런 조교를 처음 만드는 순서를 봅니다</a>
 </section>
 
 <section class="ch" id="ch10">
- <p class="kicker">3부 조교 하나 두기 · 10장</p>
- <h2>만들기 6단계</h2>
+<div class="chead"><p class="no" aria-hidden="true">10</p><div><p class="kicker">3부 조교 하나 두기<span class="sr"> 10장</span></p><h2>만들기 6단계</h2></div></div>
  <p>9장을 읽고 나면 너무 거창해 보일 수 있습니다. 하지만 74개의 스크립트도 처음에는 하나였고, 1,623개의 테스트도 218개에서 시작했습니다. 이 장은 첫 하나를 만드는 순서입니다.</p>
 
  <h3>도구 고르기</h3>
@@ -598,9 +667,9 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
  <div class="flow">
   <div><b>1 일 하나를 고른다</b>매주 되풀이되고, 틀려도 되돌릴 수 있는 일부터</div>
   <div><b>2 자료를 폴더에 모은다</b>PDF보다 마크다운 같은 글 파일로, 조교가 읽기 쉽게</div>
-  <div><b>3 계획부터 시킨다</b>계획 모드로 순서를 받고, 승인한 뒤 실행한다</div>
+  <div><b>3 계획부터 시킨다</b>계획 모드(먼저 계획만 세우게 하는 모드)로 순서를 받고, 승인한 뒤 실행한다</div>
   <div class="me"><b>4 확인 지점을 정한다</b>학생에게 보이는 일은 반드시 교수 확인 뒤에</div>
-  <div><b>5 규칙을 적는다</b>틀린 일이 생길 때마다 규칙 파일에 한 줄, 반복 절차는 스킬로</div>
+  <div><b>5 규칙을 적는다</b>틀린 일이 생길 때마다 규칙 파일에 한 줄, 반복 절차는 스킬(다시 쓰는 절차 파일)로</div>
   <div><b>6 기록하고 되돌린다</b>Git으로 변경을 남기면 언제든 이전으로 돌아간다</div>
  </div>
  <p>첫 단계가 가장 중요합니다. 성적 입력처럼 틀리면 되돌리기 어려운 일은 나중으로 미룹니다. 녹화본 백업, 받아쓰기, 공지 초안처럼 매주 하고, 틀려도 다시 하면 되는 일에서 시작합니다. 그 일을 몇 주 맡기다 보면 규칙 파일이 자라고, 조교가 내 수업의 사정을 알게 됩니다.</p>
@@ -613,12 +682,11 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
 
  <div class="box sum"><b>한 줄 요약</b>조교는 되돌릴 수 있는 일 하나에서 시작해, 계획을 먼저 받고, 확인 지점을 정하고, 틀릴 때마다 규칙을 한 줄씩 늘리며 자란다.</div>
  <div class="box q"><b>이 장이 남긴 질문</b><ul><li>이번 주에 조교에게 계획부터 받아 볼 일 하나는 무엇인가?</li><li>내 규칙 파일의 첫 줄은 무엇이 될까?</li></ul></div>
- <a class="next" href="#ch11">→ 4부 11장에서는 수업이 어떻게 바뀌는지 봅니다</a>
+ <a class="next" href="#ch11">4부 11장에서는 수업이 어떻게 바뀌는지 봅니다</a>
 </section>
 
 <section class="ch" id="ch11">
- <p class="kicker">4부 지켜야 할 선 · 11장</p>
- <h2>수업은 어떻게 바뀌나</h2>
+<div class="chead"><p class="no" aria-hidden="true">11</p><div><p class="kicker">4부 지켜야 할 선<span class="sr"> 11장</span></p><h2>수업은 어떻게 바뀌나</h2></div></div>
  <p>지금까지는 교수의 일이 어떻게 바뀌는지 보았습니다. 4부에서는 그 변화가 수업과 학생과 연구에 무엇을 요구하는지 봅니다. 먼저 수업입니다. 교수가 에이전트를 쓰는 시대라면, 학생도 이미 쓰고 있습니다.</p>
 
  <h3>네 가지 변화</h3>
@@ -641,12 +709,11 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
 
  <div class="box sum"><b>한 줄 요약</b>AI 시대의 수업은 결과물보다 과정을 평가하고, 활용 규칙을 먼저 정하고, 교수는 설계자이자 코치가 되어 아낀 시간을 학생에게 돌려준다.</div>
  <div class="box q"><b>이 장이 남긴 질문</b><ul><li>내 과목의 강의계획서에 AI 활용 규칙은 어떻게 적혀 있나?</li><li>이번 학기 과제 가운데 결과물만 보고 있던 것은 무엇인가?</li></ul></div>
- <a class="next" href="#ch12">→ 12장에서는 학생 정보와 책임의 선을 봅니다</a>
+ <a class="next" href="#ch12">12장에서는 학생 정보와 책임의 선을 봅니다</a>
 </section>
 
 <section class="ch" id="ch12">
- <p class="kicker">4부 지켜야 할 선 · 12장</p>
- <h2>학생 정보와 책임</h2>
+<div class="chead"><p class="no" aria-hidden="true">12</p><div><p class="kicker">4부 지켜야 할 선<span class="sr"> 12장</span></p><h2>학생 정보와 책임</h2></div></div>
  <p>조교에게 일을 맡기다 보면 학생 명단, 성적표, 과제 파일이 자연스럽게 조교 손에 들어갑니다. 여기서 선을 분명히 그어야 합니다. 저는 네 가지를 지킵니다.</p>
 
  <div class="scroll"><table>
@@ -672,12 +739,11 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
 
  <div class="box sum"><b>한 줄 요약</b>학생 정보는 빼고 넣고, 서비스의 데이터 설정을 확인하고, 성적은 교수가 확정하며, AI를 쓴다는 사실을 학생에게 알린다.</div>
  <div class="box q"><b>이 장이 남긴 질문</b><ul><li>내가 쓰는 AI 서비스는 대화를 학습에 활용하도록 설정되어 있나?</li><li>학생이 AI 피드백에 이의를 제기하면 나는 어떤 근거로 답할 수 있나?</li></ul></div>
- <a class="next" href="#ch13">→ 13장에서는 연구에 쓸 때의 선을 봅니다</a>
+ <a class="next" href="#ch13">13장에서는 연구에 쓸 때의 선을 봅니다</a>
 </section>
 
 <section class="ch" id="ch13">
- <p class="kicker">4부 지켜야 할 선 · 13장</p>
- <h2>연구에 쓸 때</h2>
+<div class="chead"><p class="no" aria-hidden="true">13</p><div><p class="kicker">4부 지켜야 할 선<span class="sr"> 13장</span></p><h2>연구에 쓸 때</h2></div></div>
  <p>교수의 일에는 연구도 있습니다. 에이전트는 수업 조교(TA)이자 연구 보조원(RA)이 될 수 있습니다. 그런데 연구에는 수업과 다른 무게의 윤리가 따릅니다.</p>
 
  <h3>학계의 지침은 어떻게 바뀌었나</h3>
@@ -691,11 +757,11 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
    <tr><th>저자</th><td>AI는 저자가 될 수 없다</td><td>AI는 저자가 될 수 없다</td></tr>
   </tbody>
  </table></div>
- <p>두 지침 사이에서 변하지 않은 것이 두 가지입니다. AI는 저자가 될 수 없고, 책임은 사람에게 있습니다. 그래서 AI를 썼다면 두 가지를 밝힙니다. 어떤 목적으로 어떤 도구를 썼는지, 그리고 내용을 직접 검토했으며 책임을 진다는 것입니다. Elsevier가 권하는 문구는 이렇습니다.</p>
- <div class="box q"><b>권장 공개 문구</b>"During the preparation of this work the author(s) used [Tool name, version] to [purpose]. After using this tool, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the publication."</div>
+ <p>두 지침 사이에서 변하지 않은 것이 두 가지입니다. AI는 저자가 될 수 없고, 책임은 사람에게 있습니다. 그래서 AI를 썼다면 두 가지를 밝힙니다. 어떤 목적으로 어떤 도구를 썼는지, 그리고 내용을 직접 검토했으며 책임을 진다는 것입니다. Elsevier가 권하는 문구의 취지는 이렇습니다.</p>
+ <div class="box mine"><b>권장 공개 문구</b>"During the preparation of this work the author(s) used [Tool name, version] to [purpose]. After using this tool, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the publication."</div>
 
  <h3>심사자의 윤리</h3>
- <p>윤리는 쓰는 사람에게만 해당하지 않습니다. 2024년 Nature에는 생태학자 엘리자베스 울코비치가 심사자들에게 "누가 봐도 ChatGPT"라며 부정행위를 의심받았던 경험을 쓴 글이 실렸습니다. 그는 AI를 쓰지 않았습니다. 반대로 원고 속에 AI 심사자를 겨냥한 지시문을 숨겨 넣는 일도 생겼습니다. 저는 심사자로서 이 원칙을 지키려 합니다.</p>
+ <p>윤리는 쓰는 사람에게만 해당하지 않습니다. 2024년 Nature에는 생태학자 엘리자베스 울코비치가 심사자들에게 "누가 봐도 ChatGPT"라며 부정행위를 의심받았던 경험을 쓴 글이 실렸습니다. 울코비치는 AI를 쓰지 않았습니다. 반대로 원고 속에 AI 심사자를 겨냥한 지시문을 숨겨 넣는 일도 생겼습니다. 저는 심사자로서 이 원칙을 지키려 합니다.</p>
  <div class="box mine"><b>제 해석</b> AI로 쓴 원고를 못 잡아내 게재를 승인하는 한이 있어도, AI를 쓰지 않은 원고를 AI를 썼다고 오해해 거절해서는 안 됩니다.</div>
 
  <h3>세 가지 쓰임과 그 대가</h3>
@@ -716,14 +782,13 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
 
  <div class="box sum"><b>한 줄 요약</b>연구에서 AI는 저자가 될 수 없고 책임은 연구자에게 있으니, 쓴 사실을 밝히고, 내가 아는 만큼만 맡기고, 정답이 있는 일은 코드에 맡긴다.</div>
  <div class="box q"><b>이 장이 남긴 질문</b><ul><li>AI 없이는 연구를 하지 못하는 사람을 연구자라고 부를 수 있을까?</li><li>모두가 AI로 생산성을 높이는 경쟁 속에서, 연구자의 가치는 어디서 오는가?</li></ul></div>
- <a class="next" href="#outro">→ 마치며에서는 첫 달에 할 일을 정리합니다</a>
+ <a class="next" href="#outro">마치며에서는 첫 달에 할 일을 정리합니다</a>
 </section>
 
 <section class="ch" id="outro">
- <p class="kicker">마치며</p>
- <h2>첫 달 세 가지와 일곱 가지 조언</h2>
- <p>2026년, 우리는 에이전틱 AI 시대로 완전히 넘어왔습니다. 컴퓨터 앞에서 하는 일은 거의 모두 AI와 함께 할 수 있게 되었습니다. AI는 나보다 많이 기억하고 빠르게 일하지만, 검토는 여전히 사람의 몫입니다. 그래서 교수는 이제 기획하고, 설계하고, 검토하는 일을 더 잘해야 합니다.</p>
- <p>그 시대로 이민을 갈지 말지는 각자의 선택입니다. 다만 2장에서 본 것처럼, 다루는 사람과 다루지 않는 사람 사이의 거리는 시간이 갈수록 벌어집니다. 이민을 가기로 했다면, 첫 달에 할 일은 세 가지입니다.</p>
+<div class="chead"><div><p class="kicker">마치며</p><h2>첫 달 세 가지와 일곱 가지 조언</h2></div></div>
+ <p>2026년, 우리는 에이전틱 AI 시대로 넘어가고 있습니다. 컴퓨터 앞에서 하는 많은 일을 AI와 함께 할 수 있게 되었습니다. AI는 나보다 많이 기억하고 빠르게 일하지만, 검토는 여전히 사람의 몫입니다. 그래서 교수는 이제 기획하고, 설계하고, 검토하는 일을 더 잘해야 합니다.</p>
+ <p>그 시대로 이민을 갈지 말지는 각자의 선택입니다. 다만 2장의 개념도처럼, 다루는 사람과 다루지 않는 사람 사이의 거리는 시간이 갈수록 벌어지기 쉽습니다. 이민을 가기로 했다면, 첫 달에 할 일은 세 가지입니다.</p>
 
  <h3>첫 달에 할 세 가지</h3>
  <div class="flow three">
@@ -736,10 +801,10 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
  <ol class="tips">
   <li><b>모르는 건 AI에게 물어보세요.</b> 배울 지식은 이제 책에 다 있지 않고, 친절히 알려 줄 사람도 드뭅니다. 지금 쓰고 있는 에이전트 창에 바로 물어보세요.</li>
   <li><b>외국어처럼 매일 연습하세요.</b> 강의 몇 개를 듣는다고 외국어가 늘지 않듯, 에이전트도 매일 써야 내 기술이 됩니다.</li>
-  <li><b>배움의 네트워크를 만드세요.</b> 에이전트와 바이브 코딩에 몰두한 사람들을 스레드 같은 소셜미디어에서 따라가면, 새 소식이 네트워크를 타고 들어옵니다.</li>
+  <li><b>배움의 네트워크를 만드세요.</b> 에이전트와 바이브 코딩에 몰두한 사람들을 스레드(Threads) 같은 소셜미디어에서 따라가면, 새 소식이 네트워크를 타고 들어옵니다.</li>
   <li><b>최소 3만원이 입장료입니다.</b> 가성비로는 월 $20짜리 ChatGPT Plus로 Codex를 쓰는 것이 좋고, 여유가 되면 월 $100짜리 Claude Max로 Claude Code를 넉넉히 쓰세요. 둘 다 쓰면 가장 좋습니다.</li>
   <li><b>처음 몇 주는 시간을 떼어 두세요.</b> 남는 시간을 기다리지 말고, 기존 일과 하나를 덜어 낸 자리에 매일 짧은 연습 시간을 넣으세요.</li>
-  <li><b>장비에 투자하세요.</b> 윈도우에서도 충분하지만 새 기능은 대개 맥에서 먼저 나옵니다. 앉아서 일한다면 모니터를, 자주 이동한다면 늘 켜 둔 컴퓨터와 원격 접속을 고려하세요.</li>
+  <li><b>장비에 투자하세요.</b> 윈도우에서도 충분하지만 제 경험으로는 새 기능이 맥에서 먼저 나오는 일이 많습니다. 앉아서 일한다면 모니터를, 자주 이동한다면 늘 켜 둔 컴퓨터와 원격 접속을 고려하세요.</li>
   <li><b>일하는 방식을 바꾸세요.</b> 도구로 쓰는 데서 협업자로 쓰는 데로 넘어가면, 컴퓨터 앞의 일 대부분이 달라집니다. 그 생산성은 쓰는 사람의 역량에 비례합니다.</li>
  </ol>
  <p class="note">요금은 2026년 11월 기준입니다.</p>
@@ -750,8 +815,7 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
 </section>
 
 <section class="ch" id="appendix">
- <p class="kicker">부록</p>
- <h2>요금 스냅샷과 시작 체크리스트</h2>
+<div class="chead"><div><p class="kicker">부록</p><h2>요금 스냅샷과 시작 체크리스트</h2></div></div>
  <p>본문 곳곳에 흩어진 숫자와 할 일을 한곳에 모았습니다. 요금은 빨리 바뀌니 기록으로 읽어 주시고, 체크리스트는 학기 초에 한 번씩 훑어보시면 좋겠습니다.</p>
 
  <h3>요금 스냅샷</h3>
@@ -762,7 +826,7 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
    <tr><td>왕초보</td><td>무료</td><td>0원</td><td>맛보기. 수업 하나를 맡기기에는 금방 한도에 걸린다</td></tr>
    <tr><td>초보</td><td>Plus · Pro ($20)</td><td>약 3만원</td><td>처음 한 학기. 이 책의 조교가 일한 단계</td></tr>
    <tr><td>중수</td><td>Pro 100 · Max ($100)</td><td>약 15만원</td><td>한도가 자꾸 모자랄 때</td></tr>
-   <tr><td>중수 이상</td><td>Pro 200 + Ultra ($200)</td><td>약 60만원</td><td>여러 작업을 동시에 돌릴 때</td></tr>
+   <tr><td>중수 이상</td><td>Pro 200 + Ultra ($200짜리 두 개)</td><td>약 60만원</td><td>여러 작업을 동시에 돌릴 때</td></tr>
   </tbody>
  </table></div>
  <p class="note">2026년 11월 미국 정가 기준, 1달러 1,345원, 부가세 포함으로 계산했습니다.</p>
@@ -776,7 +840,7 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
  <ul class="check">
   <li>요금제를 하나 고르고, 연구비나 교내 지원으로 처리할 수 있는지 확인했다 (2장)</li>
   <li>쓰는 서비스가 대화를 학습에 활용하는지, 자료를 얼마나 보관하는지 설정을 확인했다 (12장)</li>
-  <li>조교에게 맡길 수업 자료를 과목별 폴더에 정리해 두었다 (1장)</li>
+  <li>조교에게 맡길 수업 자료를 과목별 폴더에 정리해 두었다 (3장, 10장)</li>
   <li>과목마다 학생의 AI 활용 허용 범위와 표기 방식을 강의계획서에 적었다 (11장)</li>
   <li>교수가 AI를 어디에 어떻게 쓰는지 강의계획서에 적었다 (12장)</li>
  </ul>
@@ -799,25 +863,29 @@ footer{padding:40px 0 64px;font-size:15px;color:var(--soft)}
 
  <h4>매번</h4>
  <ul class="check">
-  <li>AI가 낸 점수와 초안은 초안으로 두고, 교수가 확인한 뒤에 확정한다 (12장)</li>
+  <li>AI가 낸 점수와 문서는 초안으로 두고, 교수가 확인한 뒤에 확정한다 (12장)</li>
   <li>연구에 썼다면 어떤 도구를 어떤 목적으로 썼는지, 내가 검토하고 책임진다는 것을 밝힌다 (13장)</li>
  </ul>
 
  <div class="box sum"><b>한 줄 요약</b>월 3만원에서 시작해 한 학기 써 보고 올리며, 규칙과 설정은 학기 전에, 맡기기는 첫 주에, 절차서와 검증 기준은 첫 달에 만든다.</div>
- <a class="next" href="#glossary">→ 용어 풀이로 이어집니다</a>
+ <a class="next" href="#glossary">용어 사전으로 이어집니다</a>
 </section>
 
 <section class="ch" id="glossary">
- <p class="kicker">부록</p>
- <h2>용어 사전</h2>
+<div class="chead"><div><p class="kicker">부록</p><h2>용어 사전</h2></div></div>
  <dl id="gl"></dl>
 </section>
 
 <footer>
- <p>임태형 · 전주교육대학교 초등교육과</p>
- <p>함께 읽을 책: <a href="https://taehyeonglim.github.io/from-chatbot-to-agent/">「챗봇에서 에이전트로」</a>, <a href="https://taehyeonglim.github.io/ai-in-school/">「AI가 들어온 교실」</a>, <a href="https://taehyeonglim.github.io/ai-for-future-teachers/">「미래교사를 위한 AI활용론」</a></p>
+ <p class="who"><b>임태형</b><span>전주교육대학교 초등교육과</span><a href="https://www.threads.com/@taehyeong_lim" target="_blank" rel="noopener">스레드 @taehyeong_lim</a></p>
+ <h4>함께 읽을 책</h4>
+ <ul class="books">
+  <li><a href="https://taehyeonglim.github.io/from-chatbot-to-agent/">챗봇에서 에이전트로</a></li>
+  <li><a href="https://taehyeonglim.github.io/ai-in-school/">AI가 들어온 교실</a></li>
+  <li><a href="https://taehyeonglim.github.io/ai-for-future-teachers/">미래교사를 위한 AI활용론</a></li>
+ </ul>
  <p>요금과 제품 정보는 2026년 11월에 확인했습니다.</p>
- <p class="hits"><span>이 책을 펼친 횟수</span><img src="https://hits.sh/taehyeonglim.github.io/ai-for-professors.svg?style=flat-square&amp;label=%EB%88%84%EC%A0%81&amp;color=c2410c&amp;labelColor=173a5e" alt="누적 방문 횟수" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'"></p>
+ <p class="hits"><span>이 책을 펼친 횟수</span><img src="https://hits.sh/taehyeonglim.github.io/ai-for-professors.svg?style=flat-square&amp;label=%EB%88%84%EC%A0%81&amp;color=c9341f&amp;labelColor=16324f" alt="누적 방문 횟수" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'"></p>
 </footer>
 </div>
 
@@ -842,7 +910,7 @@ const G={
  hwpx:["HWPX","한글 문서의 새 저장 형식. 옛 HWP보다 구조가 열려 있어 AI가 칸을 찾아 채우기 쉽습니다."]
 };
 const $=i=>document.getElementById(i),sh=$("sheet");
-$("gl").innerHTML=Object.values(G).map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join("");
+$("gl").innerHTML=Object.values(G).sort((a,b)=>a[0].localeCompare(b[0],"ko")).map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join("");
 let last=null;
 document.addEventListener("click",e=>{
  const b=e.target.closest(".term");
@@ -852,6 +920,14 @@ document.addEventListener("click",e=>{
 const close=()=>{sh.classList.remove("on");if(last)last.focus()};
 $("sh-x").addEventListener("click",close);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sh.classList.contains("on"))close()});
+const bar=$("bar"),prog=$("prog"),cur=$("cur"),hero=document.querySelector(".hero");
+const secs=[...document.querySelectorAll("section.ch")];
+let tick=false;
+const upd=()=>{tick=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ bar.classList.toggle("on",y>hero.offsetHeight-48);prog.style.transform=`scaleX(${h>0?Math.min(y/h,1):0})`;
+ let c="";for(const x of secs){if(x.getBoundingClientRect().top<120)c=x;else break}
+ cur.textContent=c?c.querySelector("h2").textContent:"";};
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 }
 </script>
 </body>
