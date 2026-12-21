@@ -94,7 +94,7 @@ nav.toc h2{font-size:28px;margin:0 0 20px}
 section.ch{padding:72px 0 32px;border-bottom:1px solid var(--line)}
 .chead{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:28px}
 .chead .no{font:700 clamp(64px,11vw,104px)/.9 var(--serif);color:var(--red);margin:0 0 8px;letter-spacing:-.03em}
-@media(min-width:1100px){.chead{grid-template-columns:120px minmax(0,1fr);margin-left:-144px;gap:24px;align-items:end}.chead .no{text-align:right;margin:0}}
+@media(min-width:1100px){.chead:has(.no){grid-template-columns:120px minmax(0,1fr);margin-left:-144px;gap:24px;align-items:end}.chead .no{text-align:right;margin:0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .kicker{font:700 14px var(--sans);color:var(--soft);margin:0 0 6px}
 section.ch h2{font-size:clamp(30px,4.8vw,42px);margin:0;line-height:1.2}
